@@ -3,61 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christian Torres Brea · Desarrollador de software</title>
-<meta name="description" content="Portfolio de Christian Torres Brea, desarrollador de software con formación DAM. Java, SQL, C# y Unity.">
+<title>Christian Torres Brea · Portfolio</title>
+<meta name="description" content="Portfolio de Christian Torres Brea, desarrollador de software. Proyectos en Java, SQL, C# y Unity explicados paso a paso.">
 <style>
-  :root { --azul:#1F3A5F; --azul-claro:#e8eef5; --texto:#1d2430; --gris:#5b6675; --borde:#dde3ea; }
+  :root { --azul:#1F3A5F; --azul-claro:#e8eef5; --texto:#1d2430; --gris:#5b6675; --borde:#dde3ea; --fondo:#f6f8fa; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color:var(--texto); background:#f6f8fa; line-height:1.55; }
-  html.es [lang="en"], html.en [lang="es"] { display:none; }
-  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
-  header { background:var(--azul); color:#fff; padding:48px 0 40px; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color:var(--texto); background:var(--fondo); line-height:1.6; }
+  html.es [lang="en"], html.en [lang="es"] { display:none !important; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 20px; }
+  a { color:var(--azul); }
+
+  nav { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--borde); }
+  nav .wrap { display:flex; align-items:center; gap:18px; height:52px; }
+  nav .marca { font-weight:700; color:var(--azul); text-decoration:none; margin-right:auto; }
+  nav a.l { color:var(--texto); text-decoration:none; font-size:.93rem; }
+  nav a.l:hover { color:var(--azul); }
+  .idioma button { background:#fff; color:var(--azul); border:1px solid var(--azul); padding:3px 9px; cursor:pointer; font-size:.8rem; border-radius:4px; }
+  .idioma button.activo { background:var(--azul); color:#fff; }
+
+  header { background:var(--azul); color:#fff; padding:44px 0 40px; }
   .top { display:flex; gap:28px; align-items:center; }
-  .top img { width:132px; height:132px; object-fit:cover; object-position:center 30%; border-radius:50%; border:3px solid rgba(255,255,255,.85); flex-shrink:0; }
-  h1 { margin:0 0 4px; font-size:2rem; letter-spacing:.2px; }
-  .titular { margin:0 0 10px; font-size:1.1rem; opacity:.92; }
-  .meta { margin:0; font-size:.95rem; opacity:.85; }
+  .top img { width:124px; height:124px; object-fit:cover; object-position:center 30%; border-radius:50%; border:3px solid rgba(255,255,255,.85); flex-shrink:0; }
+  h1 { margin:0 0 4px; font-size:2rem; }
+  .titular { margin:0 0 8px; font-size:1.1rem; opacity:.93; }
+  .intro { margin:0; opacity:.88; max-width:620px; }
   .links { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
   .links a { color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.5); padding:6px 14px; border-radius:6px; font-size:.92rem; }
   .links a:hover { background:rgba(255,255,255,.12); }
-  .idioma { position:absolute; top:16px; right:20px; }
-  .idioma button { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.5); padding:4px 10px; cursor:pointer; font-size:.85rem; border-radius:4px; }
-  .idioma button.activo { background:#fff; color:var(--azul); }
-  main { padding:12px 0 40px; }
-  section { margin-top:34px; }
-  h2 { color:var(--azul); font-size:1.15rem; text-transform:uppercase; letter-spacing:.8px; border-bottom:2px solid var(--azul); padding-bottom:6px; margin:0 0 16px; }
-  .card { background:#fff; border:1px solid var(--borde); border-radius:8px; padding:20px 22px; margin-bottom:16px; }
-  .card h3 { margin:0 0 2px; font-size:1.08rem; }
-  .card .sub { color:var(--gris); font-size:.92rem; margin:0 0 10px; }
-  .card ul { margin:0; padding-left:20px; }
-  .card li { margin-bottom:5px; }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+
+  main { padding-bottom:30px; }
+  section { margin-top:34px; scroll-margin-top:64px; }
+  h2 { color:var(--azul); font-size:1.2rem; text-transform:uppercase; letter-spacing:.8px; border-bottom:2px solid var(--azul); padding-bottom:6px; margin:0 0 18px; }
+
+  .indice { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:26px; }
+  .indice a { display:block; background:#fff; border:1px solid var(--borde); border-radius:8px; padding:14px 16px; text-decoration:none; color:var(--texto); }
+  .indice a:hover { border-color:var(--azul); }
+  .indice b { display:block; color:var(--azul); }
+  .indice span { font-size:.88rem; color:var(--gris); }
+
+  .proyecto { background:#fff; border:1px solid var(--borde); border-radius:10px; padding:22px 26px; margin-bottom:20px; scroll-margin-top:64px; }
+  .proyecto h3 { margin:0; font-size:1.35rem; color:var(--azul); }
+  .proyecto .resumen { margin:2px 0 10px; color:var(--gris); }
+  .proyecto h4 { margin:16px 0 4px; font-size:1rem; text-transform:uppercase; letter-spacing:.5px; color:var(--azul); }
+  .proyecto ul, .proyecto ol { margin:0; padding-left:22px; }
+  .proyecto li { margin-bottom:5px; }
+  .proyecto > .tags { margin-bottom:10px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; }
   .tags span { background:var(--azul-claro); color:var(--azul); font-size:.8rem; padding:3px 9px; border-radius:4px; }
-  .card a.repo { display:inline-block; margin-top:12px; color:var(--azul); font-weight:600; text-decoration:none; font-size:.92rem; }
-  .card a.repo:hover { text-decoration:underline; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  .botones { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .botones a { background:var(--azul); color:#fff; text-decoration:none; padding:8px 16px; border-radius:6px; font-size:.92rem; }
+  .botones a.sec { background:#fff; color:var(--azul); border:1px solid var(--azul); }
+
+  table.dec { width:100%; border-collapse:collapse; font-size:.93rem; }
+  table.dec th, table.dec td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--borde); vertical-align:top; }
+  table.dec th { background:var(--azul-claro); color:var(--azul); font-weight:600; }
+  table.dec td:first-child { font-weight:600; white-space:nowrap; }
+
+  figure { margin:16px 0 0; }
+  figure img { width:100%; border:1px solid var(--borde); border-radius:6px; display:block; }
+  figcaption { font-size:.85rem; color:var(--gris); margin-top:6px; }
+
+  pre { background:#1e2633; color:#e3e8ef; padding:16px 18px; border-radius:8px; overflow-x:auto; font-size:.82rem; line-height:1.5; margin:10px 0 0; }
+  pre .c { color:#8fa3bf; }
+  pre .k { color:#7fc7ff; }
+  pre .ok { color:#8ee29b; }
+  .nota { font-size:.88rem; color:var(--gris); margin-top:6px; }
+
+  .cifras { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-top:6px; }
+  .cifras div { background:var(--azul-claro); border-radius:8px; padding:12px 14px; }
+  .cifras b { display:block; font-size:1.4rem; color:var(--azul); line-height:1.2; }
+  .cifras span { font-size:.85rem; color:var(--gris); }
+
+  .menores { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .menores .proyecto { margin-bottom:0; padding:22px 22px; }
+  .menores .proyecto h3 { font-size:1.12rem; }
+
+  .card { background:#fff; border:1px solid var(--borde); border-radius:8px; padding:20px 22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
   .skills dt { font-weight:600; color:var(--azul); margin-top:10px; }
   .skills dt:first-child { margin-top:0; }
   .skills dd { margin:2px 0 0; }
-  footer { text-align:center; color:var(--gris); font-size:.85rem; padding:24px 0 36px; }
-  footer a { color:var(--azul); }
-  @media (max-width:600px) {
+
+  .media { display:grid; grid-template-columns:1.1fr 1fr; gap:18px; align-items:start; }
+  .media img { width:100%; border:1px solid var(--borde); border-radius:6px; display:block; }
+  .proyecto ul { margin-top:4px; }
+  .cifras { margin-top:12px !important; }
+  .cifras div { padding:8px 12px !important; }
+  .cifras b { font-size:1.2rem !important; }
+  @media (max-width:700px) { .media { grid-template-columns:1fr; } }
+  details { margin-top:18px; border-top:1px solid var(--borde); padding-top:10px; }
+  summary { cursor:pointer; color:var(--azul); font-weight:600; font-size:.95rem; }
+  summary:hover { text-decoration:underline; }
+  footer { text-align:center; color:var(--gris); font-size:.9rem; padding:30px 0 40px; }
+
+  @media (max-width:700px) {
+    nav a.l { display:none; }
     .top { flex-direction:column; text-align:center; }
     .links { justify-content:center; }
     h1 { font-size:1.6rem; }
-    header { padding-top:56px; }
+    .proyecto { padding:22px 18px; }
+    .menores { grid-template-columns:1fr; }
+    table.dec td:first-child { white-space:normal; }
   }
 </style>
 </head>
 <body>
+
+<nav>
+  <div class="wrap">
+    <a class="marca" href="#">Christian Torres Brea</a>
+    <a class="l" href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <a class="l" href="#experiencia"><span lang="es">Formación</span><span lang="en">Education</span></a>
+    <a class="l" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+    <div class="idioma"><button id="b-es" class="activo">ES</button> <button id="b-en">EN</button></div>
+  </div>
+</nav>
+
 <header>
-  <div class="idioma"><button id="b-es" class="activo">ES</button> <button id="b-en">EN</button></div>
   <div class="wrap top">
     <img src="foto.webp" alt="Christian Torres Brea">
     <div>
       <h1>Christian Torres Brea</h1>
       <p class="titular"><span lang="es">Desarrollador de software · Java · SQL · C# y Unity</span><span lang="en">Software Developer · Java · SQL · C# and Unity</span></p>
-      <p class="meta"><span lang="es">San Fernando, Cádiz · Disponibilidad inmediata</span><span lang="en">San Fernando, Cádiz, Spain · Available immediately</span></p>
+      <p class="intro" lang="es">Técnico Superior en DAM. Aquí explico qué he construido, cómo funciona y por qué lo hice así. Todo el código público está en GitHub.</p>
+      <p class="intro" lang="en">Multiplatform Application Development graduate. Here I explain what I have built, how it works and why I made each choice. All public code is on GitHub.</p>
       <div class="links">
         <a href="mailto:christiantorresbrea@gmail.com">christiantorresbrea@gmail.com</a>
         <a href="https://www.linkedin.com/in/christian-torres-brea-3a8178452/" target="_blank" rel="noopener">LinkedIn</a>
@@ -68,109 +138,227 @@
 </header>
 
 <main class="wrap">
-  <section>
-    <h2><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
-    <p lang="es">Desarrollador con formación DAM. He desarrollado aplicaciones con Java 21, MySQL y pruebas automáticas, y he coordinado como Team Leader a un equipo remoto de 8 personas en un simulador de realidad virtual reconocido con diploma de excelencia. Uso la IA a diario para desarrollar, aprendo rápido y saco los proyectos adelante.</p>
-    <p lang="en">Developer with a degree in Multiplatform Application Development. I have built applications with Java 21, MySQL and automated tests, and I coordinated a remote team of 8 people as Team Leader on a virtual reality simulator recognised with an award of excellence. I use AI daily in my development work, I learn fast and I deliver.</p>
-  </section>
 
-  <section>
-    <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
-    <div class="card">
-      <h3><span lang="es">Desarrollador Unity VR y Team Leader</span><span lang="en">Unity VR Developer and Team Leader</span></h3>
-      <p class="sub"><span lang="es">Educa360 · Remoto · Sep. 2026 – Nov. 2026</span><span lang="en">Educa360 · Remote · Sep 2026 – Nov 2026</span></p>
-      <ul lang="es">
-        <li>Desarrollé en C# y Unity 2022 un simulador VR de formación en fibra óptica de 11 pasos para Meta Quest 3 a 90 FPS y Windows.</li>
-        <li>Programé un modelo de pérdida por empalme en dB según ángulo, contaminación y desalineación, y la inspección de conectores con criterios en JSON editables sin recompilar.</li>
-        <li>Implementé asistencia adaptativa, modos de sesión, vista de docente, retroalimentación háptica y telemetría exportable.</li>
-        <li>Coordiné como Team Leader a un equipo remoto de 8 personas con Scrum y sprints semanales.</li>
-        <li>Reconocido con diploma de excelencia por la empresa · 23 tareas validadas.</li>
-      </ul>
-      <ul lang="en">
-        <li>Built an 11-step VR training simulator for fibre optic infrastructure in C# and Unity 2022, running on Meta Quest 3 at 90 FPS and on Windows.</li>
-        <li>Programmed a splice loss model in dB based on angle, contamination and misalignment, plus connector inspection with JSON criteria editable without recompiling.</li>
-        <li>Implemented adaptive assistance, session modes, an instructor view, haptic feedback and exportable telemetry.</li>
-        <li>Coordinated a remote team of 8 people as Team Leader using Scrum with weekly sprints.</li>
-        <li>Recognised by the company with an award of excellence · 23 tasks validated.</li>
-      </ul>
-      <div class="tags"><span>C#</span><span>Unity 2022</span><span>Meta Quest 3</span><span>VRIF</span><span>JSON</span><span>Scrum</span></div>
-    </div>
-  </section>
+<section id="proyectos">
+  <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+<!-- ============ CONTRATOS ============ -->
+<article class="proyecto" id="contratos">
+  <h3><span lang="es">Contratos públicos de la Junta de Andalucía: de XML a MySQL</span><span lang="en">Andalusian government public contracts: from XML to MySQL</span></h3>
+  <p class="resumen" lang="es">Herramienta en Java que convierte datos abiertos de la administración en una base de datos consultable.</p>
+  <p class="resumen" lang="en">A Java tool that turns government open data into a queryable database.</p>
+  <div class="tags"><span>Java 21</span><span>Maven</span><span>DOM</span><span>JDBC</span><span>MySQL 8</span><span>JUnit 5</span><span>H2</span></div>
 
-  <section>
-    <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
-    <div class="card">
-      <h3><span lang="es">Integración de datos abiertos: de XML a MySQL</span><span lang="en">Open data integration: from XML to MySQL</span></h3>
-      <ul lang="es">
-        <li>Automaticé la carga de los contratos públicos de la Junta de Andalucía: el programa descarga el XML, valida cada registro y lo guarda en MySQL en un solo paso.</li>
-        <li>Implementé la carga por JDBC con inserción por lotes y transacciones: si un registro falla se deshace la carga, y repetirla no duplica datos.</li>
-        <li>Protegí el proceso frente a ataques XXE y lo cubrí con 16 pruebas JUnit 5 sobre H2.</li>
-      </ul>
-      <ul lang="en">
-        <li>Automated loading of public contracts from the Andalusian regional government: the program downloads the XML, validates each record and stores it in MySQL in a single step.</li>
-        <li>Implemented JDBC batch inserts with transactions: if a record fails the load is rolled back, and running it again creates no duplicates.</li>
-        <li>Protected the process against XXE attacks and covered it with 16 JUnit 5 tests on H2.</li>
-      </ul>
-      <div class="tags"><span>Java 21</span><span>Maven</span><span>MySQL</span><span>JDBC</span><span>XML</span><span>JUnit 5</span><span>ETL</span></div>
-      <a class="repo" href="https://github.com/christiantorresdeveloper/contratos-xml-mysql" target="_blank" rel="noopener"><span lang="es">Ver código en GitHub →</span><span lang="en">View code on GitHub →</span></a>
-    </div>
+  <ul lang="es">
+    <li><b>Problema:</b> la Junta publica sus contratos en un XML con formato Excel, difícil de consultar y con errores reales.</li>
+    <li><b>Solución:</b> el programa descarga el XML, valida cada fila y lo guarda en MySQL en un solo paso.</li>
+    <li><b>Seguro:</b> si una fila falla se deshace toda la carga, repetirlo no duplica datos y está protegido frente a XML maliciosos.</li>
+  </ul>
+  <ul lang="en">
+    <li><b>Problem:</b> the regional government publishes its contracts as an Excel-style XML, hard to query and with real errors.</li>
+    <li><b>Solution:</b> the program downloads the XML, validates every row and saves it into MySQL in one step.</li>
+    <li><b>Reliable:</b> if one row fails the whole load is undone, rerunning creates no duplicates and it is protected against malicious XML.</li>
+  </ul>
+  <div class="cifras">
+    <div><b>16</b><span lang="es">pruebas JUnit 5</span><span lang="en">JUnit 5 tests</span></div>
+    <div><b>13</b><span lang="es">casos cubiertos</span><span lang="en">cases covered</span></div>
+    <div><b>0</b><span lang="es">duplicados al repetir</span><span lang="en">duplicates on rerun</span></div>
+  </div>
+<details><summary><span lang="es">Ver cómo funciona por dentro</span><span lang="en">See how it works inside</span></summary>
+  <h4><span lang="es">Así se ve al ejecutarlo</span><span lang="en">What a run looks like</span></h4>
+<pre><span class="k">$ mvn compile exec:java</span>
+1) Leyendo XML de: src/test/resources/contratos-muestra.xml
+   Contratos leídos: 8
+2) Guardando en la base de datos...
+   Filas insertadas: 8 (total en la tabla: 8)
+3) Generando XML sin la columna TIPO CONTRATO...
+   Celdas eliminadas: 11. Fichero creado: salida/contratos-sin-tipo.xml
+<span class="ok">Proceso terminado correctamente.</span></pre>
 
-    <div class="card">
-      <h3><span lang="es">SmartOcupation: gestión de alquileres</span><span lang="en">SmartOcupation: rental management</span></h3>
-      <ul lang="es">
-        <li>Desarrollé una aplicación de escritorio para que una inmobiliaria gestione alquileres, clientes y cobros sobre 3 tablas relacionadas y genere informes en PDF.</li>
-        <li>Arquitectura por capas con patrón DAO sobre MySQL, un componente JavaBean propio en un módulo Maven aparte y 10 pruebas JUnit 5.</li>
-      </ul>
-      <ul lang="en">
-        <li>Built a desktop application for a real estate agency to manage rentals, clients and payments across 3 related tables and generate PDF reports.</li>
-        <li>Layered architecture with the DAO pattern on MySQL, a custom JavaBean component in a separate Maven module and 10 JUnit 5 tests.</li>
-      </ul>
-      <div class="tags"><span>Java 21</span><span>Swing</span><span>MySQL</span><span>JasperReports</span><span>DAO</span><span>JUnit 5</span></div>
-      <a class="repo" href="https://github.com/christiantorresdeveloper/smartocupation" target="_blank" rel="noopener"><span lang="es">Ver código en GitHub →</span><span lang="en">View code on GitHub →</span></a>
-    </div>
+  <h4><span lang="es">Decisiones técnicas</span><span lang="en">Technical decisions</span></h4>
+  <table class="dec" lang="es">
+    <tr><th>Necesidad</th><th>Elegí</th><th>Por qué</th></tr>
+    <tr><td>Leer el XML</td><td>DOM</td><td>El fichero es pequeño y además hay que modificarlo y volver a escribirlo. DOM lo carga entero en memoria y permite las dos cosas.</td></tr>
+    <tr><td>Guardar los datos</td><td>JDBC con transacción</td><td>Si una fila falla, se deshace toda la carga y la tabla queda como estaba. Ejecutarlo dos veces no duplica datos.</td></tr>
+    <tr><td>Rendimiento</td><td>Inserción por lotes</td><td>Las filas se envían juntas a la base de datos en lugar de una a una.</td></tr>
+    <tr><td>Seguridad</td><td>Protección XXE</td><td>Un XML malicioso podría intentar leer ficheros del equipo. El lector tiene desactivadas las entidades externas.</td></tr>
+    <tr><td>Pruebas</td><td>H2 en memoria</td><td>Las pruebas se ejecutan en cualquier equipo sin instalar MySQL.</td></tr>
+  </table>
+  <table class="dec" lang="en">
+    <tr><th>Need</th><th>Chose</th><th>Why</th></tr>
+    <tr><td>Read the XML</td><td>DOM</td><td>The file is small and also has to be modified and written back. DOM loads it fully into memory and allows both.</td></tr>
+    <tr><td>Save the data</td><td>JDBC with a transaction</td><td>If one row fails, the whole load is rolled back and the table stays as it was. Running it twice creates no duplicates.</td></tr>
+    <tr><td>Performance</td><td>Batch inserts</td><td>Rows are sent to the database together instead of one at a time.</td></tr>
+    <tr><td>Security</td><td>XXE protection</td><td>A malicious XML could try to read files from the machine. The parser has external entities disabled.</td></tr>
+    <tr><td>Testing</td><td>In-memory H2</td><td>Tests run on any machine without installing MySQL.</td></tr>
+  </table>
 
-    <div class="grid">
-      <div class="card">
-        <h3><span lang="es">Simulador de concesionario</span><span lang="en">Car dealership simulator</span></h3>
-        <p lang="es">Concurrencia en Java con Thread y Semaphore: 4 vehículos y 9 clientes compartiendo recursos.</p>
-        <p lang="en">Java concurrency with Thread and Semaphore: 4 vehicles and 9 clients sharing resources.</p>
-        <div class="tags"><span>Java</span><span><span lang="es">Concurrencia</span><span lang="en">Concurrency</span></span></div>
-      </div>
-      <div class="card">
-        <h3><span lang="es">Convertidor de unidades</span><span lang="en">Unit converter</span></h3>
-        <p lang="es">Aplicación Android en Java para convertir peso, temperatura y longitud, con preferencias guardadas.</p>
-        <p lang="en">Android app in Java to convert weight, temperature and length, with saved preferences.</p>
-        <div class="tags"><span>Android</span><span>Java</span></div>
-      </div>
-    </div>
-  </section>
+  <h4><span lang="es">El código clave: carga en una transacción</span><span lang="en">Key code: loading inside a transaction</span></h4>
+<pre>con.setAutoCommit(<span class="k">false</span>);
+<span class="k">try</span> {
+    borrar.executeUpdate(<span class="ok">"DELETE FROM contrato"</span>);
+    <span class="k">for</span> (Contrato c : contratos) {
+        ps.setString(1, c.nif());
+        <span class="c">// ... resto de campos</span>
+        ps.addBatch();            <span class="c">// se acumulan y se envían juntas</span>
+    }
+    ps.executeBatch();
+    con.commit();
+} <span class="k">catch</span> (SQLException e) {
+    con.rollback();               <span class="c">// si algo falla, no se guarda nada</span>
+    <span class="k">throw</span> e;
+}</pre>
+  <p class="nota" lang="es">Extracto simplificado de <code>ContratoDAO.java</code>.</p>
+  <p class="nota" lang="en">Simplified excerpt from <code>ContratoDAO.java</code>.</p>
 
-  <section class="grid">
-    <div>
-      <h2><span lang="es">Tecnologías</span><span lang="en">Skills</span></h2>
-      <div class="card">
-        <dl class="skills">
-          <dt><span lang="es">Programación</span><span lang="en">Programming</span></dt><dd>Java 21 · C# · SQL · XML · JSON</dd>
-          <dt><span lang="es">Bases de datos</span><span lang="en">Databases</span></dt><dd>MySQL 8 · H2 · JDBC · <span lang="es">patrón DAO</span><span lang="en">DAO pattern</span></dd>
-          <dt><span lang="es">Herramientas</span><span lang="en">Tools</span></dt><dd>Maven · Git · GitHub · JUnit 5 · JasperReports · Unity 2022</dd>
-          <dt><span lang="es">Metodología</span><span lang="en">Methodology</span></dt><dd><span lang="es">Scrum · Trabajo en remoto · Desarrollo con IA</span><span lang="en">Scrum · Remote work · AI-assisted development</span></dd>
-        </dl>
-      </div>
-    </div>
-    <div>
-      <h2><span lang="es">Formación e idiomas</span><span lang="en">Education and languages</span></h2>
-      <div class="card">
-        <h3><span lang="es">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</span><span lang="en">Higher Technician in Multiplatform Application Development</span></h3>
-        <p class="sub">Davante, MEDAC · 2023 – 2026</p>
-        <p style="margin:12px 0 0"><span lang="es">Español nativo · Inglés B2</span><span lang="en">Spanish native · English B2</span></p>
-      </div>
-    </div>
-  </section>
+  <p class="nota" lang="es">Casos probados: fichero inexistente, XML mal formado, una página de error en lugar del XML, fecha 31 de febrero, importe «1.234,56 €», contrato sin NIF a mitad de carga y contraseña incorrecta, entre otros.</p>
+  <p class="nota" lang="en">Tested cases include a missing file, malformed XML, an error page instead of the XML, 31 February as a date, an amount like «1.234,56 €», a contract without tax ID in the middle of the load and a wrong password.</p>
+
+</details>
+  <div class="botones">
+    <a href="https://github.com/christiantorresdeveloper/contratos-xml-mysql" target="_blank" rel="noopener"><span lang="es">Ver el código</span><span lang="en">View the code</span></a>
+    <a class="sec" href="https://datos.gob.es/es/catalogo/a01002820-contratos-menores-adjudicados-de-ctpda" target="_blank" rel="noopener"><span lang="es">Fuente de datos</span><span lang="en">Data source</span></a>
+  </div>
+</article>
+
+<!-- ============ SMARTOCUPATION ============ -->
+<article class="proyecto" id="smartocupation">
+  <h3><span lang="es">SmartOcupation: gestión de alquileres</span><span lang="en">SmartOcupation: rental management</span></h3>
+  <p class="resumen" lang="es">Aplicación de escritorio para que los empleados de una inmobiliaria consulten alquileres y cobros y saquen informes en PDF.</p>
+  <p class="resumen" lang="en">A desktop app for real estate agency staff to look up rentals and payments and produce PDF reports.</p>
+  <div class="tags"><span>Java 21</span><span>Swing</span><span>MySQL 8</span><span>JDBC</span><span>JasperReports</span><span>Maven</span><span>JUnit 5</span></div>
+
+  <div class="media">
+  <ul lang="es">
+    <li><b>Problema:</b> una inmobiliaria necesita ver qué alquileres empezaron en un periodo y quién debe dinero.</li>
+    <li><b>Solución:</b> búsqueda por fechas y estado de cobro, ficha del cliente y total pendiente en una sola ventana.</li>
+    <li><b>Extra:</b> informe en PDF con JasperReports y un selector de fechas propio reutilizable.</li>
+  </ul>
+  <ul lang="en">
+    <li><b>Problem:</b> a real estate agency needs to see which rentals started in a period and who owes money.</li>
+    <li><b>Solution:</b> search by date and payment status, client details and total owed in a single window.</li>
+    <li><b>Extra:</b> PDF report with JasperReports and a reusable custom date picker.</li>
+  </ul>
+  <a href="https://raw.githubusercontent.com/christiantorresdeveloper/smartocupation/main/docs/ventana-principal.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/christiantorresdeveloper/smartocupation/main/docs/ventana-principal.png" alt="Ventana principal de SmartOcupation" loading="lazy"></a>
+  </div>
+  <div class="cifras">
+    <div><b>10</b><span lang="es">pruebas JUnit 5</span><span lang="en">JUnit 5 tests</span></div>
+    <div><b>2</b><span lang="es">módulos Maven</span><span lang="en">Maven modules</span></div>
+    <div><b>3</b><span lang="es">tablas relacionadas</span><span lang="en">related tables</span></div>
+  </div>
+
+<details><summary><span lang="es">Ver el informe y las decisiones técnicas</span><span lang="en">See the report and technical decisions</span></summary>
+  <figure>
+    <img src="https://raw.githubusercontent.com/christiantorresdeveloper/smartocupation/main/docs/informe-ejemplo.png" alt="Informe PDF generado por SmartOcupation" loading="lazy">
+    <figcaption lang="es">Informe en PDF generado con JasperReports a partir de la consulta.</figcaption>
+    <figcaption lang="en">PDF report generated with JasperReports from the query results.</figcaption>
+  </figure>
+
+  <h4><span lang="es">Decisiones técnicas</span><span lang="en">Technical decisions</span></h4>
+  <table class="dec" lang="es">
+    <tr><th>Necesidad</th><th>Elegí</th><th>Por qué</th></tr>
+    <tr><td>Organizar el código</td><td>Capas y patrón DAO</td><td>Modelo, datos, informe e interfaz van separados. La ventana no sabe nada de SQL: pide los datos al DAO.</td></tr>
+    <tr><td>Que no se congele</td><td>SwingWorker</td><td>La consulta a la base de datos se hace en segundo plano y la ventana sigue respondiendo.</td></tr>
+    <tr><td>Selector de fechas</td><td>Componente propio</td><td>Un JavaBean en su propio módulo Maven, con validación del rango, que se puede reutilizar en otras aplicaciones.</td></tr>
+    <tr><td>Informes</td><td>JasperReports</td><td>Diseño del informe separado del código y exportación directa a PDF.</td></tr>
+  </table>
+  <table class="dec" lang="en">
+    <tr><th>Need</th><th>Chose</th><th>Why</th></tr>
+    <tr><td>Code structure</td><td>Layers and DAO pattern</td><td>Model, data, report and UI are kept apart. The window knows nothing about SQL: it asks the DAO for data.</td></tr>
+    <tr><td>No freezing</td><td>SwingWorker</td><td>The database query runs in the background and the window stays responsive.</td></tr>
+    <tr><td>Date picker</td><td>Custom component</td><td>A JavaBean in its own Maven module, with range validation, reusable in other apps.</td></tr>
+    <tr><td>Reports</td><td>JasperReports</td><td>Report layout kept apart from the code, with direct PDF export.</td></tr>
+  </table>
+
+</details>
+  <div class="botones">
+    <a href="https://github.com/christiantorresdeveloper/smartocupation" target="_blank" rel="noopener"><span lang="es">Ver el código</span><span lang="en">View the code</span></a>
+    <a class="sec" href="https://github.com/christiantorresdeveloper/smartocupation/blob/main/docs/informe-ejemplo.pdf" target="_blank" rel="noopener"><span lang="es">Ver un informe PDF</span><span lang="en">See a PDF report</span></a>
+  </div>
+</article>
+
+<!-- ============ DIANA ============ -->
+<article class="proyecto" id="diana">
+  <h3><span lang="es">Simulador VR de formación en fibra óptica</span><span lang="en">Fibre optic VR training simulator</span></h3>
+  <p class="resumen" lang="es">Educa360 · Desarrollador Unity VR y Team Leader · sep. – nov. 2026 · equipo remoto de 8 personas</p>
+  <p class="resumen" lang="en">Educa360 · Unity VR Developer and Team Leader · Sep – Nov 2026 · remote team of 8</p>
+  <div class="tags"><span>C#</span><span>Unity 2022</span><span>Meta Quest 3</span><span>VRIF</span><span>JSON</span><span>Scrum</span></div>
+
+  <ul lang="es">
+    <li><b>Problema:</b> formar a técnicos de fibra óptica con equipos reales es caro y delicado.</li>
+    <li><b>Solución:</b> un simulador VR de 11 pasos para Meta Quest 3 a 90 FPS, con cálculo de pérdida de señal en dB e inspección de conectores.</li>
+    <li><b>Mi papel:</b> desarrollé mecánicas en C# y coordiné como Team Leader a un equipo remoto de 8 personas con Scrum.</li>
+  </ul>
+  <ul lang="en">
+    <li><b>Problem:</b> training fibre optic technicians on real equipment is expensive and delicate.</li>
+    <li><b>Solution:</b> an 11-step VR simulator for Meta Quest 3 at 90 FPS, with signal loss calculation in dB and connector inspection.</li>
+    <li><b>My role:</b> I developed mechanics in C# and coordinated a remote team of 8 as Team Leader using Scrum.</li>
+  </ul>
+  <div class="cifras">
+    <div><b>23</b><span lang="es">tareas validadas por la empresa</span><span lang="en">tasks validated by the company</span></div>
+    <div><b>8</b><span lang="es">personas coordinadas</span><span lang="en">people coordinated</span></div>
+    <div><b>90 FPS</b><span lang="es">en Meta Quest 3</span><span lang="en">on Meta Quest 3</span></div>
+  </div>
+<details><summary><span lang="es">Ver qué construimos</span><span lang="en">See what we built</span></summary>
+  <h4><span lang="es">Qué construimos</span><span lang="en">What we built</span></h4>
+  <ul lang="es">
+    <li>Un recorrido de 11 pasos para Meta Quest 3 a 90 FPS y para Windows.</li>
+    <li>Un modelo de pérdida por empalme en dB que depende del ángulo, la contaminación y la desalineación.</li>
+    <li>Inspección de conectores con un microscopio virtual; los criterios están en JSON y se cambian sin recompilar.</li>
+    <li>Asistencia adaptativa, modos de sesión, vista de docente, vibración en los mandos y telemetría exportable.</li>
+    <li>Un menú de selección de 24 herramientas con VRIF.</li>
+  </ul>
+  <ul lang="en">
+    <li>An 11-step flow for Meta Quest 3 at 90 FPS and for Windows.</li>
+    <li>A splice loss model in dB that depends on angle, contamination and misalignment.</li>
+    <li>Connector inspection with a virtual microscope; criteria live in JSON and change without recompiling.</li>
+    <li>Adaptive assistance, session modes, instructor view, controller haptics and exportable telemetry.</li>
+    <li>A selection menu of 24 tools built with VRIF.</li>
+  </ul>
+
+</details>
+  <p class="nota" lang="es">Reconocido con diploma de excelencia por la empresa. El código y las imágenes pertenecen a Educa360, por eso aquí solo lo describo.</p>
+  <p class="nota" lang="en">Recognised by the company with an award of excellence. The code and images belong to Educa360, so I only describe it here.</p>
+</article>
+</section>
+
+<!-- ============ OTROS ============ -->
+<section id="otros">
+  <h2><span lang="es">Otros proyectos</span><span lang="en">Other projects</span></h2>
+  <div class="menores">
+    <article class="proyecto">
+      <h3><span lang="es">Simulador de concesionario con hilos</span><span lang="en">Car dealership simulator with threads</span></h3>
+      <p class="resumen" lang="es">9 clientes quieren probar 4 coches a la vez. Cada cliente es un hilo y un semáforo impide que haya más de 4 pruebas simultáneas.</p>
+      <p class="resumen" lang="en">9 clients want to test 4 cars at once. Each client is a thread and a semaphore makes sure no more than 4 test drives run at the same time.</p>
+      <div class="tags" style="margin-top:12px"><span>Java</span><span>Thread</span><span>Semaphore</span></div>
+      <div class="botones"><a href="https://github.com/christiantorresdeveloper/Simulador-concesionario." target="_blank" rel="noopener"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></div>
+    </article>
+    <article class="proyecto">
+      <h3><span lang="es">Convertidor de unidades para Android</span><span lang="en">Android unit converter</span></h3>
+      <p class="resumen" lang="es">App que convierte metros a kilómetros, gramos a kilos y grados Celsius a Fahrenheit, y guarda el último resultado en el móvil.</p>
+      <p class="resumen" lang="en">App that converts metres to kilometres, grams to kilos and Celsius to Fahrenheit, and saves the last result on the phone.</p>
+      <div class="tags" style="margin-top:12px"><span>Android</span><span>Java</span><span>SharedPreferences</span></div>
+      <div class="botones"><a href="https://github.com/christiantorresdeveloper/Convertidor-Peso-Temperatura-Longitud-Sencillo" target="_blank" rel="noopener"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></div>
+    </article>
+  </div>
+</section>
+
+<section id="experiencia">
+  <h2><span lang="es">Formación y tecnologías</span><span lang="en">Education and skills</span></h2>
+  <div class="card">
+    <p style="margin:0"><b><span lang="es">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</span><span lang="en">Higher Technician in Multiplatform Application Development</span></b> · Davante, MEDAC · 2023 – 2026</p>
+    <p style="margin:6px 0 0"><b>Educa360</b> · <span lang="es">Desarrollador Unity VR y Team Leader · Remoto · Sep. – Nov. 2026</span><span lang="en">Unity VR Developer and Team Leader · Remote · Sep – Nov 2026</span></p>
+    <p style="margin:6px 0 12px"><span lang="es">Español nativo · Inglés B2</span><span lang="en">Spanish native · English B2</span></p>
+    <div class="tags"><span>Java 21</span><span>C#</span><span>SQL</span><span>MySQL 8</span><span>JDBC</span><span>XML</span><span>JSON</span><span>Maven</span><span>JUnit 5</span><span>Git</span><span>Unity 2022</span><span>JasperReports</span><span>Scrum</span><span lang="es">Desarrollo con IA</span><span lang="en">AI-assisted development</span></div>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <span lang="es">¿Hablamos? Escríbeme a</span><span lang="en">Let's talk: write to</span>
-  <a href="mailto:christiantorresbrea@gmail.com">christiantorresbrea@gmail.com</a>
+<footer id="contacto">
+  <p style="margin:0 0 6px"><span lang="es">Disponibilidad inmediata. ¿Hablamos?</span><span lang="en">Available immediately. Let's talk.</span></p>
+  <a href="mailto:christiantorresbrea@gmail.com">christiantorresbrea@gmail.com</a> ·
+  <a href="https://www.linkedin.com/in/christian-torres-brea-3a8178452/" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="https://github.com/christiantorresdeveloper" target="_blank" rel="noopener">GitHub</a>
 </footer>
 
 <script>
@@ -184,8 +372,9 @@
     bEs.addEventListener('click', function () { set('es'); });
     bEn.addEventListener('click', function () { set('en'); });
     var guardado = null; try { guardado = localStorage.getItem('idioma'); } catch (e) {}
-    if (guardado) set(guardado);
-    else if (location.hash === '#en' || !/^es\b/i.test(navigator.language || 'es')) set('en');
+    if (location.hash === '#en') set('en');
+    else if (guardado) set(guardado);
+    else if (!/^es\b/i.test(navigator.language || 'es')) set('en');
   })();
 </script>
 </body>
